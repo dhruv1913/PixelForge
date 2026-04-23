@@ -5,7 +5,11 @@ import TrustedBy from './components/TrustedBy'
 import Services from './components/Services'
 import OurWork from './components/OurWork'
 import Teams from './components/Teams'
+import Testimonials from './components/Testimonials' // NEW
+import Pricing from './components/Pricing' // NEW
+import FAQ from './components/FAQ' // NEW
 import ContactUs from './components/ContactUs'
+import Newsletter from './components/Newsletter' // NEW
 import { Toaster } from 'react-hot-toast'
 import Footer from './components/Footer'
 
@@ -34,22 +38,26 @@ const App = () => {
       setTimeout(() => {
         window.scrollTo({
           top: parseInt(storedScroll, 10),
-          behavior: 'instant' // change to "smooth" if you want animation
+          behavior: 'instant' 
         })
-      }, 0) // run after paint
+      }, 0) 
     }
   }, [])
 
   return (
-    <div className='dark:bg-black relative'>
+    <div className='dark:bg-black relative overflow-hidden'>
       <Toaster />
       <Navbar theme={theme} setTheme={setTheme} />
       <Hero />
       <TrustedBy />
       <Services />
       <OurWork />
+      <Pricing /> {/* NEW */}
       <Teams />
+      <Testimonials /> {/* NEW */}
+      <FAQ /> {/* NEW */}
       <ContactUs />
+      <Newsletter /> {/* NEW */}
       <Footer theme={theme} />
     </div>
   )
